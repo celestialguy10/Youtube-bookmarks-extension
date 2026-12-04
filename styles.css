@@ -1,0 +1,33 @@
+.yt-bm-button {
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.yt-bm-button:hover {
+  color: #ffcc00;
+  transform: scale(1.1);
+}
+
+.yt-bm-marker {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 11px;
+  background-color: #ffcc00;
+  border: 1px solid #111111;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  z-index: 40;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.yt-bm-marker:hover {
+  transform: translateX(-50%) scale(1.4);
+  background-color: #ffffff;
+}
