@@ -53,14 +53,14 @@
   function injectBookmarkButton() {
     if (document.getElementById("yt-bm-btn")) return;
 
-    const controls = document.querySelector(".ytp-right-controls");
+    const controls = document.querySelector(".ytp-right-controls-left");
     if (!controls) return;
 
     const btn = document.createElement("button");
     btn.id = "yt-bm-btn";
-    btn.className = "ytp-button yt-bm-button";
+    btn.className = "yt-bm-button ytp-button no-before";
     btn.title = "Save timestamp bookmark";
-    btn.innerHTML = "★";
+    btn.innerHTML = "★B";
 
     btn.addEventListener("click", async () => {
       const video = document.querySelector("video");
