@@ -68,13 +68,13 @@
       if (!video || !videoId) return;
 
       const currentTime = video.currentTime;
-      const note = prompt(`Add a note for ${formatTime(currentTime)}:`, "");
-      if (note === null) return; // User clicked Cancel
+      // const note = prompt(`Add a note for ${formatTime(currentTime)}:`, "");
+      // if (note === null) return;
 
       await saveBookmark(videoId, {
         id: `bm_${Date.now()}`,
         time: currentTime,
-        note: note.trim(),
+        // note: note.trim(),
       });
     });
 

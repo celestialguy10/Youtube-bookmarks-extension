@@ -3,7 +3,7 @@
   "name": "YouTube Timestamp Bookmarks",
   "version": "1.0.0",
   "description": "Save clickable timestamp bookmarks and notes directly on YouTube videos.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

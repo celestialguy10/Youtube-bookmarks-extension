@@ -9,6 +9,14 @@
     transform 0.15s ease;
 }
 
+ul {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
 .yt-bm-button:hover {
   color: #ffcc00;
   transform: scale(1.1);
