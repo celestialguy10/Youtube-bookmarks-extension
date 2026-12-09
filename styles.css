@@ -13,8 +13,13 @@ ul {
   display: flex;
   flex-direction: column;
   list-style-type: none;
+  gap: 2px;
   margin: 0;
   padding: 0;
+}
+
+li {
+  cursor: pointer;
 }
 
 .yt-bm-button:hover {
@@ -31,7 +36,7 @@ ul {
   border: 1px solid #111111;
   border-radius: 2px;
   transform: translateX(-50%);
-  z-index: 40;
+  z-index: 50;
   cursor: pointer;
   transition: transform 0.15s ease;
 }

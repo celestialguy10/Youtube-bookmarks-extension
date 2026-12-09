@@ -11,6 +11,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     const timeElement = document.createElement("li");
     const formattedTime = `${Math.floor(bm.time / 60)}:${Math.round(bm.time % 60)}`;
     timeElement.textContent = formattedTime;
+    timeElement.addEventListener("click", () => jumpToTime(bm.time));
     document.getElementById("time-display").appendChild(timeElement);
   });
 });
+
+async function jumpToTime(seconds) {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id) return;
+
+  const response = await chrome.tabs.sendMessage(tab.id, {
+    type: "SEEK_TO",
+    time: seconds,
+  });
+
+  console.log("Reply from content.js:", response);
+}

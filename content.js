@@ -1,6 +1,18 @@
 (() => {
   let currentVideoId = null;
 
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === "SEEK_TO") {
+      const video = document.querySelector("video");
+      if (video) {
+        video.currentTime = message.time;
+        sendResponse({ ok: true });
+      } else {
+        sendResponse({ ok: false, error: "No video found" });
+      }
+    }
+  });
+
   function getVideoId() {
     if (window.location.pathname !== "/watch") return null;
     return new URLSearchParams(window.location.search).get("v");
@@ -26,7 +38,7 @@
   }
 
   async function renderMarkers(videoId) {
-    const progressBar = document.querySelector(".ytp-progress-list");
+    const progressBar = document.querySelector(".ytp-progress-bar");
     const video = document.querySelector("video");
     if (!progressBar || !video || !video.duration) return;
 
