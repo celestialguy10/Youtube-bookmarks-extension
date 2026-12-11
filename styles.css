@@ -1,15 +1,3 @@
-body {
-  width: 200px;
-}
-
-h1 {
-  width: inherit;
-  font-size: medium;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .yt-bm-button {
   display: flex !important;
   align-items: center;
@@ -19,24 +7,6 @@ h1 {
   transition:
     color 0.15s ease,
     transform 0.15s ease;
-}
-
-ul {
-  display: flex;
-  flex-direction: column;
-  list-style-type: none;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-}
-
-li {
-  cursor: pointer;
-  size: 30px;
-}
-
-li:hover {
-  color: blue;
 }
 
 .yt-bm-button:hover {

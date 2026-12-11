@@ -1,0 +1,28 @@
+body {
+  width: 200px;
+}
+
+h1 {
+  width: inherit;
+  font-size: medium;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+ul {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  cursor: pointer;
+  size: 30px;
+}
+
+li:hover {
+  color: blue;
+}
