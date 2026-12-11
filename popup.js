@@ -1,8 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const cleanTitle = tab.title
+    .replace(/^\(\d+\)\s*/, "") // removes unread notification count like "(2) "
+    .replace(" - YouTube", "");
   const urlString = tab?.url || "No URL found";
   const videoId = new URL(urlString).searchParams.get("v");
-  document.getElementById("url-display").textContent = videoId;
+  document.getElementById("url-display").textContent = cleanTitle;
 
   const data = await chrome.storage.local.get(videoId);
   const bookmarks = data[videoId];
